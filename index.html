@@ -864,8 +864,17 @@
     width: min(400px, calc(100vw - 40px));
     height: min(600px, calc(100dvh - 40px));
     z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    pointer-events: none;
   "
 ></div>
+<style>
+  /* The chat panel is shorter than its 600px box; the flex rules above pin it
+     to the bottom, and this keeps the empty part of the box from blocking clicks. */
+  #yalo-chat > * { pointer-events: auto; }
+</style>
 
 <script
   src="https://chat-sdk.yalochat.com/latest/sdk.js"
