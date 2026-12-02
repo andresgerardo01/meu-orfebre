@@ -854,7 +854,7 @@
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 
-<!-- Yalo chat widget -->
+<!-- Yalo chat widget: starts closed behind a bubble in the bottom-right corner -->
 <div
   id="yalo-chat"
   style="
@@ -870,10 +870,38 @@
     pointer-events: none;
   "
 ></div>
+
+<button id="yalo-chat-bubble" type="button" aria-label="Chat with MEU Studio">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H9l-4.2 3.6c-.33.28-.8.05-.8-.38V5.5Z" fill="currentColor"/>
+  </svg>
+</button>
+
 <style>
   /* The chat panel is shorter than its 600px box; the flex rules above pin it
      to the bottom, and this keeps the empty part of the box from blocking clicks. */
   #yalo-chat > * { pointer-events: auto; }
+
+  #yalo-chat-bubble {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    background: #4A2C17;
+    color: #F5EDE0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(46, 26, 14, 0.3);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  #yalo-chat-bubble:hover { transform: scale(1.06); background: #5C3A20; }
+  #yalo-chat-bubble[hidden] { display: none; }
 </style>
 
 <script
@@ -883,15 +911,22 @@
 
 <script>
   (function () {
+    var bubble = document.getElementById("yalo-chat-bubble");
+
     var client = new YaloChatSdk.YaloChatClient({
       channelId: "c41a4bc3-9841-48fe-968a-480973e88701",
       organizationId: "1000000468",
-      channelName: "meu-3iu3vo",
+      channelName: "MEU Studio", // shown as the chat header title
       target: "yalo-chat"
     });
 
-    client.init();
-    client.open();
+    // Hide the bubble while the chat is open; bring it back when the chat's X is clicked.
+    client.init({
+      onOpen: function () { bubble.hidden = true; },
+      onClose: function () { bubble.hidden = false; }
+    });
+
+    bubble.addEventListener("click", function () { client.open(); });
   })();
 </script>
 
