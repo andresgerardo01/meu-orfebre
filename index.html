@@ -882,6 +882,63 @@
      to the bottom, and this keeps the empty part of the box from blocking clicks. */
   #yalo-chat > * { pointer-events: auto; }
 
+  /* MEU brand theme for the Yalo chat (SDK CSS variables) */
+  #yalo-chat {
+    --yalo-chat-font: 'Lato', 'Helvetica Neue', sans-serif;
+    --yalo-chat-corner-radius: 16px;
+    --yalo-chat-background: #FAF6EF;
+
+    --yalo-chat-header-background: #4A2C17;
+    --yalo-chat-header-color: #FAF6EF;
+    --yalo-chat-header-title-font-size: 1.15rem;
+    --yalo-chat-header-title-font-weight: 700;
+    --yalo-chat-header-icon-width: 2.25rem;
+    --yalo-chat-header-watermark-color: #D9BE9C;
+    --yalo-chat-close-btn-color: #FAF6EF;
+
+    --yalo-chat-assistant-message-color: #2E1A0E;
+    --yalo-chat-user-message-background: #F5ECD7;
+    --yalo-chat-user-message-color: #2E1A0E;
+    --yalo-chat-message-footer-color: #A67C52;
+
+    --yalo-chat-quick-replies-chip-border-color: #A67C52;
+    --yalo-chat-quick-replies-chip-color: #4A2C17;
+    --yalo-chat-quick-replies-chip-hover-background: #F5ECD7;
+    --yalo-chat-quick-replies-border: 1px solid rgba(166, 124, 82, 0.25);
+    --yalo-chat-buttons-border-color: #A67C52;
+    --yalo-chat-buttons-color: #4A2C17;
+    --yalo-chat-buttons-hover-background: #F5ECD7;
+    --yalo-chat-buttons-selected-background: #F5ECD7;
+    --yalo-chat-buttons-selected-color: #4A2C17;
+    --yalo-chat-link-button-color: #7B4A28;
+
+    --yalo-chat-input-border: 1px solid rgba(166, 124, 82, 0.4);
+    --yalo-chat-input-placeholder-color: #A67C52;
+    --yalo-chat-attachment-button-color: #7B4A28;
+    --yalo-chat-attachment-icon-color: #7B4A28;
+    --yalo-chat-send-btn-background: #4A2C17;
+    --yalo-chat-send-btn-color: #FAF6EF;
+
+    --yalo-chat-spinner-color: #A67C52;
+    --yalo-chat-dot-color: #A67C52;
+    --yalo-chat-feedback-button-color: #A67C52;
+    --yalo-chat-feedback-button-hover-background: #F5ECD7;
+    --yalo-chat-feedback-button-selected-background: #F5ECD7;
+    --yalo-chat-feedback-button-selected-color: #4A2C17;
+    --yalo-chat-play-button-color: #7B4A28;
+    --yalo-chat-waveform-close-button-color: #7B4A28;
+    --yalo-chat-waveform-timer-color: #A67C52;
+    --yalo-chat-numeric-border-color: #E6D6BC;
+    --yalo-chat-numeric-icon-color: #7B4A28;
+    --yalo-chat-numeric-button-hover-background: rgba(166, 124, 82, 0.12);
+    --yalo-chat-product-card-button-background: #4A2C17;
+    --yalo-chat-product-confirmation-button-background: #4A2C17;
+  }
+  #yalo-chat > yalo-chat-window {
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(46, 26, 14, 0.25);
+  }
+
   #yalo-chat-bubble {
     position: fixed;
     right: 20px;
@@ -916,8 +973,9 @@
     var client = new YaloChatSdk.YaloChatClient({
       channelId: "c41a4bc3-9841-48fe-968a-480973e88701",
       organizationId: "1000000468",
-      channelName: "MEU Studio", // shown as the chat header title
-      target: "yalo-chat"
+      channelName: "MEU", // shown as the chat header title
+      target: "yalo-chat",
+      audioWaveformColor: "#7B4A28"
     });
 
     // Hide the bubble while the chat is open; bring it back when the chat's X is clicked.
