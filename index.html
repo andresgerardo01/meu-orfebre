@@ -854,13 +854,23 @@
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 
-<!-- Yalo chat widget (floats bottom-right, shrinks to fit small screens) -->
-<div id="yalo-chat" style="position: fixed; right: 16px; bottom: 16px; z-index: 60; width: 400px; height: 600px; max-width: calc(100vw - 32px); max-height: calc(100vh - 32px);"></div>
+<!-- Yalo chat widget -->
+<div
+  id="yalo-chat"
+  style="
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: min(400px, calc(100vw - 40px));
+    height: min(600px, calc(100dvh - 40px));
+    z-index: 9999;
+  "
+></div>
 
 <script
   src="https://chat-sdk.yalochat.com/latest/sdk.js"
-  data-channel="c41a4bc3-9841-48fe-968a-480973e88701">
-</script>
+  data-channel="c41a4bc3-9841-48fe-968a-480973e88701"
+></script>
 
 <script>
   (function () {
@@ -868,7 +878,7 @@
       channelId: "c41a4bc3-9841-48fe-968a-480973e88701",
       organizationId: "1000000468",
       channelName: "meu-3iu3vo",
-      target: "yalo-chat",
+      target: "yalo-chat"
     });
 
     client.init();
